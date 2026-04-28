@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Free Estimate | Crestline Renovations | Denver, CO</title>
+  <meta name="description" content="Book your free kitchen or bathroom renovation consultation in Denver, CO. Fixed pricing, in-house craftsmen, no obligation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark:   '#111827',
+              navy:   '#1C2B3A',
+              cream:  '#FAF8F5',
+              lgray:  '#F3F1EE',
+              stone:  '#8C8074',
+              gold:   '#C9A84C',
+              goldlt: '#E0C06A',
+              golddk: '#A08030',
+            }
+          },
+          fontFamily: {
+            sans:  ['Jost', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-sans bg-brand-cream text-brand-navy antialiased">
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+  <nav x-data="{ open: false }" class="fixed inset-x-0 top-0 z-50 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+            <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+          </div>
+          <div>
+            <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+            <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">Home</a>
+          <a href="services.html" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Services</a>
+          <a href="gallery.html"  class="text-white/70 hover:text-white text-sm font-medium transition-colors">Our Work</a>
+          <a href="about.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">About</a>
+          <a href="contact.html"  class="text-white text-sm font-medium border-b border-brand-gold pb-0.5">Contact</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-5">
+          <a href="tel:7205550148" class="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>(720) 555-0148
+          </a>
+          <a href="contact.html" class="bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-semibold text-sm px-5 py-2.5 rounded-full transition-all">Free Estimate</a>
+        </div>
+        <button @click="open = !open" class="lg:hidden text-white p-2">
+          <i x-show="!open" data-lucide="menu" class="w-6 h-6"></i>
+          <i x-show="open"  data-lucide="x"    class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <div x-show="open" x-transition class="lg:hidden bg-brand-dark border-t border-white/10">
+      <div class="px-4 py-5 space-y-1">
+        <a href="index.html"    class="block text-white/70 hover:text-white py-2 text-sm">Home</a>
+        <a href="services.html" class="block text-white/70 hover:text-white py-2 text-sm">Services</a>
+        <a href="gallery.html"  class="block text-white/70 hover:text-white py-2 text-sm">Our Work</a>
+        <a href="about.html"    class="block text-white/70 hover:text-white py-2 text-sm">About</a>
+        <a href="contact.html"  class="block text-white py-2 text-sm">Contact</a>
+        <div class="pt-4 border-t border-white/10 flex gap-3">
+          <a href="tel:7205550148" class="flex-1 text-center border border-white/30 text-white text-sm py-2.5 rounded-full">Call Now</a>
+          <a href="#" class="flex-1 text-center bg-brand-gold text-brand-navy font-semibold text-sm py-2.5 rounded-full">Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ─── PAGE HERO ────────────────────────────────────────────────────── -->
+  <section class="relative pt-20">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&w=1920&q=80&fit=crop"
+           alt="Consultation meeting" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/90 to-brand-dark/80"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="flex items-center gap-2 text-white/40 text-sm mb-6">
+        <a href="index.html" class="hover:text-white/70 transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        <span class="text-white/70">Contact</span>
+      </div>
+      <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Free Consultation</p>
+      <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-5 tracking-tight">Let's Talk About<br />Your Project</h1>
+      <p class="text-white/60 text-xl max-w-2xl">Tell us what you have in mind. We'll respond within one business day and schedule a free in-home consultation at your convenience.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── CONTACT SECTION ──────────────────────────────────────────────── -->
+  <section class="py-20 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-12">
+
+        <!-- FORM -->
+        <div class="lg:col-span-3">
+          <div x-data="{ submitted: false }">
+
+            <div x-show="!submitted" class="bg-white rounded-2xl p-8 md:p-10 border border-gray-100">
+              <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2 tracking-tight">Request a Free Estimate</h2>
+              <p class="text-brand-stone text-sm mb-8">No obligation. We'll follow up within one business day.</p>
+
+              <form @submit.prevent="submitted = true" class="space-y-6">
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">First Name *</label>
+                    <input type="text" required placeholder="Sarah"
+                           class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy placeholder-brand-stone/50 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">Last Name *</label>
+                    <input type="text" required placeholder="Mitchell"
+                           class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy placeholder-brand-stone/50 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">Email *</label>
+                    <input type="email" required placeholder="sarah@example.com"
+                           class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy placeholder-brand-stone/50 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">Phone</label>
+                    <input type="tel" placeholder="(720) 555-0000"
+                           class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy placeholder-brand-stone/50 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">Project Type *</label>
+                  <select required class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors bg-white">
+                    <option value="" disabled selected>Select a service...</option>
+                    <option>Kitchen Remodeling</option>
+                    <option>Bathroom Remodeling</option>
+                    <option>Custom Cabinetry</option>
+                    <option>Multiple Rooms</option>
+                    <option>Not Sure Yet</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-2">Tell Us About Your Project</label>
+                  <textarea rows="5" placeholder="Describe your space, what you're hoping to change, and anything else that's helpful. The more we know upfront, the more useful our consultation will be."
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-brand-navy placeholder-brand-stone/50 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-colors resize-none"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-brand-navy tracking-wide uppercase mb-3">Preferred Contact Method</label>
+                  <div class="flex gap-5">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="contact" value="email" checked class="accent-brand-gold" />
+                      <span class="text-sm text-brand-stone">Email</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="contact" value="phone" class="accent-brand-gold" />
+                      <span class="text-sm text-brand-stone">Phone</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="contact" value="either" class="accent-brand-gold" />
+                      <span class="text-sm text-brand-stone">Either</span>
+                    </label>
+                  </div>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold py-4 px-8 rounded-full text-base transition-all hover:shadow-lg hover:shadow-brand-gold/30 flex items-center justify-center gap-2">
+                  Send My Request <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+
+                <p class="text-brand-stone text-xs text-center">We respond within one business day. No spam, no pressure.</p>
+              </form>
+            </div>
+
+            <div x-show="submitted" x-transition class="bg-white rounded-2xl p-10 border border-gray-100 text-center">
+              <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="w-8 h-8 text-green-500"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-navy mb-3 tracking-tight">We Got Your Message</h3>
+              <p class="text-brand-stone leading-relaxed mb-6">Thank you for reaching out. A member of our team will review your project details and get back to you within one business day to schedule your free consultation.</p>
+              <div class="bg-brand-lgray rounded-xl p-5 text-left">
+                <p class="text-brand-stone text-sm font-semibold mb-2">In the meantime:</p>
+                <ul class="space-y-2">
+                  <li class="flex items-center gap-2 text-brand-stone text-sm"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><a href="gallery.html" class="hover:text-brand-gold transition-colors">Browse our project gallery</a></li>
+                  <li class="flex items-center gap-2 text-brand-stone text-sm"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><a href="services.html" class="hover:text-brand-gold transition-colors">Review our services and pricing ranges</a></li>
+                  <li class="flex items-center gap-2 text-brand-stone text-sm"><i data-lucide="arrow-right" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span>Call us directly at <a href="tel:7205550148" class="text-brand-gold font-semibold">(720) 555-0148</a></span></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <div class="bg-brand-dark rounded-2xl p-8 border border-white/5">
+            <h3 class="font-serif text-xl font-bold text-white mb-6 tracking-tight">Get in Touch Directly</h3>
+            <div class="space-y-5">
+              <div class="flex gap-4">
+                <div class="w-10 h-10 bg-brand-gold/15 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-brand-gold"></i>
+                </div>
+                <div>
+                  <div class="text-white/45 text-xs font-semibold uppercase tracking-wide mb-0.5">Phone</div>
+                  <a href="tel:7205550148" class="text-white font-semibold hover:text-brand-gold transition-colors">(720) 555-0148</a>
+                  <p class="text-white/40 text-xs mt-0.5">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 bg-brand-gold/15 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-brand-gold"></i>
+                </div>
+                <div>
+                  <div class="text-white/45 text-xs font-semibold uppercase tracking-wide mb-0.5">Email</div>
+                  <a href="mailto:hello@crestlinerenovations.com" class="text-white font-semibold hover:text-brand-gold transition-colors text-sm">hello@crestlinerenovations.com</a>
+                  <p class="text-white/40 text-xs mt-0.5">We reply within one business day</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-10 h-10 bg-brand-gold/15 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
+                </div>
+                <div>
+                  <div class="text-white/45 text-xs font-semibold uppercase tracking-wide mb-0.5">Service Area</div>
+                  <p class="text-white font-semibold">Denver &amp; Front Range</p>
+                  <p class="text-white/40 text-xs mt-0.5">Serving within a 50-mile radius of Denver</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-8 border border-gray-100">
+            <h3 class="font-serif text-xl font-bold text-brand-navy mb-4 tracking-tight">What Happens Next</h3>
+            <div class="space-y-5">
+              <div class="flex gap-4">
+                <div class="w-7 h-7 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-xs">1</div>
+                <div>
+                  <p class="font-semibold text-brand-navy text-sm mb-0.5">We review your request</p>
+                  <p class="text-brand-stone text-xs leading-relaxed">A senior member of our team reads your project details and gets a feel for scope and timeline.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-7 h-7 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-xs">2</div>
+                <div>
+                  <p class="font-semibold text-brand-navy text-sm mb-0.5">We reach out within 24 hours</p>
+                  <p class="text-brand-stone text-xs leading-relaxed">We'll contact you by your preferred method to confirm details and schedule your in-home consultation.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-7 h-7 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-xs">3</div>
+                <div>
+                  <p class="font-semibold text-brand-navy text-sm mb-0.5">Free in-home consultation</p>
+                  <p class="text-brand-stone text-xs leading-relaxed">We walk your space, answer your questions, and take measurements. No pressure, no pitch.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-7 h-7 bg-brand-gold/25 rounded-full flex items-center justify-center flex-shrink-0 text-brand-golddk font-bold text-xs">4</div>
+                <div>
+                  <p class="font-semibold text-brand-stone text-sm mb-0.5">Design &amp; fixed-price proposal</p>
+                  <p class="text-brand-stone text-xs leading-relaxed">3D renderings + a detailed fixed-price proposal within 5–7 days. Yours to keep, no strings attached.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── SERVICE AREA MAP ────────────────────────────────────────────── -->
+  <section class="bg-brand-lgray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="rounded-2xl overflow-hidden relative h-80">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-105.25%2C39.45%2C-104.55%2C39.95&layer=mapnik"
+          class="absolute inset-0 w-full h-full border-0"
+          loading="lazy"
+          title="Crestline Renovations Service Area, Greater Denver"></iframe>
+        <div class="absolute inset-0 bg-brand-dark/55"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="text-center px-4">
+            <p class="text-white font-semibold text-lg mb-2">Serving Denver &amp; the Colorado Front Range</p>
+            <p class="text-white/65 text-sm tracking-wide">Highlands Ranch · Parker · Cherry Hills · Castle Rock · Lone Tree · Greenwood Village</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="bg-brand-dark border-t border-white/8 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+              <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+            </div>
+            <div>
+              <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+              <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+            </div>
+          </a>
+          <p class="text-white/35 text-sm leading-relaxed">Premium kitchen and bathroom remodeling in Denver and the Front Range since 2009.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html"    class="text-white/35 hover:text-white/70 text-sm transition-colors">Home</a></li>
+            <li><a href="services.html" class="text-white/35 hover:text-white/70 text-sm transition-colors">Services</a></li>
+            <li><a href="gallery.html"  class="text-white/35 hover:text-white/70 text-sm transition-colors">Our Work</a></li>
+            <li><a href="about.html"    class="text-white/35 hover:text-white/70 text-sm transition-colors">About Us</a></li>
+            <li><a href="contact.html"  class="text-white/35 hover:text-white/70 text-sm transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="services.html#kitchen"      class="text-white/35 hover:text-white/70 text-sm transition-colors">Kitchen Remodeling</a></li>
+            <li><a href="services.html#bathroom"     class="text-white/35 hover:text-white/70 text-sm transition-colors">Bathroom Remodeling</a></li>
+            <li><a href="services.html#cabinetry"    class="text-white/35 hover:text-white/70 text-sm transition-colors">Custom Cabinetry</a></li>
+            <li><a href="services.html#consultation" class="text-white/35 hover:text-white/70 text-sm transition-colors">Design Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Contact</h4>
+          <ul class="space-y-4">
+            <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="tel:7205550148" class="text-white/35 hover:text-white/70 text-sm transition-colors">(720) 555-0148</a></li>
+            <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="mailto:hello@crestlinerenovations.com" class="text-white/35 hover:text-white/70 text-sm transition-colors">hello@crestlinerenovations.com</a></li>
+            <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><span class="text-white/35 text-sm">Denver, CO &amp; Front Range</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-sm">© 2025 Crestline Renovations. Licensed &amp; Insured · CO Contractor License #CR-109482</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Crestline Renovations | Denver, CO</title>
+  <meta name="description" content="Kitchen remodeling, bathroom renovations, and custom cabinetry in Denver and the Front Range. Fixed pricing, in-house craftsmen, on-time delivery." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark:   '#111827',
+              navy:   '#1C2B3A',
+              cream:  '#FAF8F5',
+              lgray:  '#F3F1EE',
+              stone:  '#8C8074',
+              gold:   '#C9A84C',
+              goldlt: '#E0C06A',
+              golddk: '#A08030',
+            }
+          },
+          fontFamily: {
+            sans:  ['Jost', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-sans bg-brand-cream text-brand-navy antialiased">
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+  <nav x-data="{ open: false }" class="fixed inset-x-0 top-0 z-50 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+            <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+          </div>
+          <div>
+            <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+            <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">Home</a>
+          <a href="services.html" class="text-white text-sm font-medium border-b border-brand-gold pb-0.5">Services</a>
+          <a href="gallery.html"  class="text-white/70 hover:text-white text-sm font-medium transition-colors">Our Work</a>
+          <a href="about.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">About</a>
+          <a href="contact.html"  class="text-white/70 hover:text-white text-sm font-medium transition-colors">Contact</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-5">
+          <a href="tel:7205550148" class="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>(720) 555-0148
+          </a>
+          <a href="contact.html" class="bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-semibold text-sm px-5 py-2.5 rounded-full transition-all">Free Estimate</a>
+        </div>
+        <button @click="open = !open" class="lg:hidden text-white p-2">
+          <i x-show="!open" data-lucide="menu" class="w-6 h-6"></i>
+          <i x-show="open"  data-lucide="x"    class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <div x-show="open" x-transition class="lg:hidden bg-brand-dark border-t border-white/10">
+      <div class="px-4 py-5 space-y-1">
+        <a href="index.html"    class="block text-white/70 hover:text-white py-2 text-sm transition-colors">Home</a>
+        <a href="services.html" class="block text-white py-2 text-sm">Services</a>
+        <a href="gallery.html"  class="block text-white/70 hover:text-white py-2 text-sm transition-colors">Our Work</a>
+        <a href="about.html"    class="block text-white/70 hover:text-white py-2 text-sm transition-colors">About</a>
+        <a href="contact.html"  class="block text-white/70 hover:text-white py-2 text-sm transition-colors">Contact</a>
+        <div class="pt-4 border-t border-white/10 flex gap-3">
+          <a href="tel:7205550148" class="flex-1 text-center border border-white/30 text-white text-sm py-2.5 rounded-full">Call Now</a>
+          <a href="contact.html"   class="flex-1 text-center bg-brand-gold text-brand-navy font-semibold text-sm py-2.5 rounded-full">Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ─── PAGE HERO ────────────────────────────────────────────────────── -->
+  <section class="relative pt-20">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1556909190-eccf4a8bf97a?auto=format&w=1920&q=80&fit=crop"
+           alt="Custom cabinetry detail" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/90 to-brand-dark/80"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="flex items-center gap-2 text-white/40 text-sm mb-6">
+        <a href="index.html" class="hover:text-white/70 transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        <span class="text-white/70">Services</span>
+      </div>
+      <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">What We Offer</p>
+      <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-5 tracking-tight">Renovation Services</h1>
+      <p class="text-white/60 text-xl max-w-2xl leading-relaxed">Every project is managed in-house from first sketch to final reveal. No subcontractors. No surprises. Just exceptional work, delivered on time.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── SERVICE NAV ──────────────────────────────────────────────────── -->
+  <div class="sticky top-20 z-40 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex gap-0 overflow-x-auto">
+        <a href="#kitchen"      class="flex-shrink-0 px-6 py-4 text-sm font-medium text-brand-navy hover:text-brand-gold border-b-2 border-brand-gold transition-colors">Kitchen Remodeling</a>
+        <a href="#bathroom"     class="flex-shrink-0 px-6 py-4 text-sm font-medium text-brand-stone hover:text-brand-gold border-b-2 border-transparent transition-colors">Bathroom Remodeling</a>
+        <a href="#cabinetry"    class="flex-shrink-0 px-6 py-4 text-sm font-medium text-brand-stone hover:text-brand-gold border-b-2 border-transparent transition-colors">Custom Cabinetry</a>
+        <a href="#consultation" class="flex-shrink-0 px-6 py-4 text-sm font-medium text-brand-stone hover:text-brand-gold border-b-2 border-transparent transition-colors">Design Consultation</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── KITCHEN REMODELING ───────────────────────────────────────────── -->
+  <section id="kitchen" class="py-24 bg-brand-cream scroll-mt-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Service 01</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-navy mb-5 tracking-tight">Kitchen Remodeling</h2>
+          <p class="text-brand-stone text-lg leading-relaxed mb-8">Your kitchen is the most-used room in your home. It's where mornings start, dinners happen, and memories are made. We build kitchens that match the life you actually want to live in them.</p>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Full gut-and-rebuild renovations</span>
+                <p class="text-brand-stone text-sm mt-0.5">Down to the studs, new layout, new plumbing, new electrical, new everything.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Cabinet refacing &amp; replacement</span>
+                <p class="text-brand-stone text-sm mt-0.5">Refresh or fully replace cabinetry with custom-built millwork made in Colorado.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Premium countertops &amp; backsplash</span>
+                <p class="text-brand-stone text-sm mt-0.5">Quartz, granite, marble, quartzite, fabricated and installed by our team.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Island additions &amp; layout changes</span>
+                <p class="text-brand-stone text-sm mt-0.5">Open it up, add a waterfall island, or reconfigure traffic flow, we handle the structural work.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Lighting, appliances &amp; fixtures</span>
+                <p class="text-brand-stone text-sm mt-0.5">Under-cabinet LED, statement pendants, pot-filler plumbing, and appliance installation.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-7 py-3.5 rounded-full transition-all hover:shadow-lg hover:shadow-brand-gold/25">
+            Book a Free Kitchen Consultation <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="order-1 lg:order-2 space-y-4">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&w=900&q=80&fit=crop"
+               alt="Kitchen remodel" class="rounded-2xl w-full aspect-[4/3] object-cover shadow-xl" />
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?auto=format&w=500&q=80&fit=crop"
+                 alt="Kitchen detail" class="rounded-xl w-full aspect-square object-cover" />
+            <img src="https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?auto=format&w=500&q=80&fit=crop"
+                 alt="Kitchen island" class="rounded-xl w-full aspect-square object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── BATHROOM REMODELING ──────────────────────────────────────────── -->
+  <section id="bathroom" class="py-24 bg-brand-lgray scroll-mt-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="space-y-4">
+          <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&w=900&q=80&fit=crop"
+               alt="Bathroom remodel" class="rounded-2xl w-full aspect-[4/3] object-cover shadow-xl" />
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&w=500&q=80&fit=crop"
+                 alt="Bathroom tile" class="rounded-xl w-full aspect-square object-cover" />
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&w=500&q=80&fit=crop"
+                 alt="Bathroom vanity" class="rounded-xl w-full aspect-square object-cover" />
+          </div>
+        </div>
+
+        <div>
+          <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Service 02</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-navy mb-5 tracking-tight">Bathroom Remodeling</h2>
+          <p class="text-brand-stone text-lg leading-relaxed mb-8">The bathroom you use every morning sets the tone for your whole day. We build bathrooms that feel like a luxury retreat, not an afterthought.</p>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Master suite transformations</span>
+                <p class="text-brand-stone text-sm mt-0.5">Freestanding tubs, frameless glass showers, double vanities, radiant floor heat.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Walk-in shower conversions</span>
+                <p class="text-brand-stone text-sm mt-0.5">Remove the tub-shower combo, add a curbless walk-in with large-format tile and built-in niches.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Custom tile &amp; stonework</span>
+                <p class="text-brand-stone text-sm mt-0.5">Floor-to-ceiling tile, decorative accents, heated floors, installed by our own certified tile setters.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Vanity &amp; fixture upgrades</span>
+                <p class="text-brand-stone text-sm mt-0.5">Custom vanities, vessel sinks, wall-mounted faucets, backlit mirrors, and smart lighting.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-medium text-brand-navy text-sm">Guest bath refreshes</span>
+                <p class="text-brand-stone text-sm mt-0.5">High-impact updates at a fraction of a full remodel, new tile, new vanity, new fixtures.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-7 py-3.5 rounded-full transition-all hover:shadow-lg hover:shadow-brand-gold/25">
+            Book a Free Bath Consultation <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── CUSTOM CABINETRY ─────────────────────────────────────────────── -->
+  <section id="cabinetry" class="py-24 bg-brand-cream scroll-mt-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Service 03</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">Custom Cabinetry</h2>
+        <p class="text-brand-stone text-lg max-w-2xl mx-auto">Stock cabinets are built to a generic standard. Ours are built to yours. Every piece of millwork is crafted specifically for your space, your dimensions, your wood, your style.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all text-center">
+          <div class="w-14 h-14 bg-brand-gold/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="layers" class="w-7 h-7 text-brand-gold"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-brand-navy mb-3 tracking-tight">Material Selection</h3>
+          <p class="text-brand-stone text-sm leading-relaxed">White oak, walnut, maple, cherry, painted MDF, we work with premium domestic and European materials and walk you through every option.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all text-center">
+          <div class="w-14 h-14 bg-brand-gold/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="ruler" class="w-7 h-7 text-brand-gold"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-brand-navy mb-3 tracking-tight">Built to Fit</h3>
+          <p class="text-brand-stone text-sm leading-relaxed">We measure your space down to the millimeter. Floor-to-ceiling runs, angled walls, sloped ceilings, nothing stumps our mill shop.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all text-center">
+          <div class="w-14 h-14 bg-brand-gold/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="settings" class="w-7 h-7 text-brand-gold"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-brand-navy mb-3 tracking-tight">Built to Last</h3>
+          <p class="text-brand-stone text-sm leading-relaxed">Dovetail joinery, soft-close hardware, full-extension drawer glides, and UV-sealed finishes. Built to outlast the house if you need it to.</p>
+        </div>
+      </div>
+
+      <div class="bg-brand-dark rounded-2xl overflow-hidden border border-white/5">
+        <div class="grid lg:grid-cols-2">
+          <img src="https://images.unsplash.com/photo-1556909190-eccf4a8bf97a?auto=format&w=800&q=80&fit=crop"
+               alt="Custom cabinetry detail" class="w-full h-80 lg:h-auto object-cover" />
+          <div class="p-10 lg:p-12 flex flex-col justify-center">
+            <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-4">What's Included</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>Free in-home measurement &amp; design session</li>
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>3D cabinet layout renderings</li>
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>Full-access, face-frame, or frameless construction</li>
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>Hardware selection &amp; installation</li>
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>Interior organizers &amp; pull-out shelving</li>
+              <li class="flex items-center gap-3 text-white/65 text-sm"><i data-lucide="check" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>Countertop &amp; backsplash coordination</li>
+            </ul>
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-7 py-3.5 rounded-full transition-all w-fit hover:shadow-lg hover:shadow-brand-gold/25">
+              Get a Cabinetry Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── DESIGN CONSULTATION ──────────────────────────────────────────── -->
+  <section id="consultation" class="py-24 bg-brand-lgray scroll-mt-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Service 04</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-navy mb-5 tracking-tight">Design Consultation</h2>
+          <p class="text-brand-stone text-lg leading-relaxed mb-8">You don't need to know exactly what you want before you call us. Our free design consultation is where your vision starts taking shape, with real 3D renderings and a detailed fixed-price proposal in hand before you commit to anything.</p>
+
+          <div class="grid sm:grid-cols-2 gap-5 mb-8">
+            <div class="bg-white rounded-xl p-5 border border-gray-100 hover:border-brand-gold/30 transition-all">
+              <i data-lucide="video" class="w-6 h-6 text-brand-gold mb-3"></i>
+              <h4 class="font-semibold text-brand-navy text-sm mb-1.5">3D Space Renderings</h4>
+              <p class="text-brand-stone text-xs leading-relaxed">See your new kitchen or bath before we build it. Photorealistic renders so there are zero surprises.</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-100 hover:border-brand-gold/30 transition-all">
+              <i data-lucide="palette" class="w-6 h-6 text-brand-gold mb-3"></i>
+              <h4 class="font-semibold text-brand-navy text-sm mb-1.5">Material Selection</h4>
+              <p class="text-brand-stone text-xs leading-relaxed">We bring physical samples to your home, tile, cabinet doors, countertop slabs, hardware, so you see how it all works together.</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-100 hover:border-brand-gold/30 transition-all">
+              <i data-lucide="calculator" class="w-6 h-6 text-brand-gold mb-3"></i>
+              <h4 class="font-semibold text-brand-navy text-sm mb-1.5">Fixed-Price Proposal</h4>
+              <p class="text-brand-stone text-xs leading-relaxed">No hourly rates, no vague estimates. A detailed scope with every line item priced so you can make a confident decision.</p>
+            </div>
+            <div class="bg-white rounded-xl p-5 border border-gray-100 hover:border-brand-gold/30 transition-all">
+              <i data-lucide="calendar" class="w-6 h-6 text-brand-gold mb-3"></i>
+              <h4 class="font-semibold text-brand-navy text-sm mb-1.5">Build Timeline</h4>
+              <p class="text-brand-stone text-xs leading-relaxed">A start date and a finish date, guaranteed. We schedule projects in advance so your build never drags.</p>
+            </div>
+          </div>
+
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-7 py-3.5 rounded-full transition-all hover:shadow-lg hover:shadow-brand-gold/25">
+            Schedule Your Free Consultation <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="bg-brand-dark rounded-2xl p-10 border border-white/5">
+          <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-6">What to Expect</p>
+          <div class="space-y-8">
+            <div class="flex gap-4">
+              <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-sm">1</div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Initial Call (15 min)</h4>
+                <p class="text-white/50 text-sm leading-relaxed">We learn about your project, timeline, and budget, and make sure we're a good fit before we block off time for a home visit.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-sm">2</div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">In-Home Consultation (60–90 min)</h4>
+                <p class="text-white/50 text-sm leading-relaxed">We walk the space, take measurements, review inspiration photos, and discuss what's structurally possible. We bring material samples to view in your actual light.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center flex-shrink-0 text-brand-navy font-bold text-sm">3</div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Design &amp; Proposal (5–7 days)</h4>
+                <p class="text-white/50 text-sm leading-relaxed">We deliver 3D renderings, a material selection sheet, a fixed-price proposal, and a build timeline. No pressure, no expiration date.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-8 h-8 bg-brand-gold/25 rounded-full flex items-center justify-center flex-shrink-0 text-brand-gold font-bold text-sm">4</div>
+              <div>
+                <h4 class="text-white/50 font-semibold mb-1">You Decide</h4>
+                <p class="text-white/35 text-sm leading-relaxed">If the numbers work and you love the design, we start scheduling your build. If not, you keep the renderings, no strings attached.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── FAQ ──────────────────────────────────────────────────────────── -->
+  <section class="py-24 bg-brand-cream">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">FAQ</p>
+        <h2 class="font-serif text-4xl font-bold text-brand-navy tracking-tight">Common Questions</h2>
+      </div>
+
+      <div x-data="{ open: null }" class="space-y-3">
+
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-gold/25 transition-colors">
+          <button @click="open = open === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold text-brand-navy">How long does a kitchen remodel take?</span>
+            <i data-lucide="chevron-down" :class="open === 1 ? 'rotate-180' : ''" class="w-5 h-5 text-brand-stone flex-shrink-0 transition-transform"></i>
+          </button>
+          <div x-show="open === 1" x-transition class="px-6 pb-6">
+            <p class="text-brand-stone leading-relaxed">Most kitchen remodels take 6–12 weeks from start to finish, depending on scope. A straightforward cabinet and countertop refresh might be done in 3–4 weeks. A full gut-and-rebuild with layout changes runs 10–14 weeks. We'll give you a firm timeline in your proposal, and we stick to it.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-gold/25 transition-colors">
+          <button @click="open = open === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold text-brand-navy">Do you use subcontractors?</span>
+            <i data-lucide="chevron-down" :class="open === 2 ? 'rotate-180' : ''" class="w-5 h-5 text-brand-stone flex-shrink-0 transition-transform"></i>
+          </button>
+          <div x-show="open === 2" x-transition class="px-6 pb-6">
+            <p class="text-brand-stone leading-relaxed">No. Every trade, carpentry, tile, plumbing, electrical, is handled by Crestline employees or long-term trade partners who work exclusively with us. This gives you a single point of accountability and consistent quality across every phase of the project.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-gold/25 transition-colors">
+          <button @click="open = open === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold text-brand-navy">What if the price changes during construction?</span>
+            <i data-lucide="chevron-down" :class="open === 3 ? 'rotate-180' : ''" class="w-5 h-5 text-brand-stone flex-shrink-0 transition-transform"></i>
+          </button>
+          <div x-show="open === 3" x-transition class="px-6 pb-6">
+            <p class="text-brand-stone leading-relaxed">It doesn't, unless you change the scope. Your proposal is a fixed-price contract. The only time the number moves is if you decide to add or change something mid-project, and we'll always get your written approval before proceeding with any changes.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-gold/25 transition-colors">
+          <button @click="open = open === 4 ? null : 4" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold text-brand-navy">Can I stay in my home during the renovation?</span>
+            <i data-lucide="chevron-down" :class="open === 4 ? 'rotate-180' : ''" class="w-5 h-5 text-brand-stone flex-shrink-0 transition-transform"></i>
+          </button>
+          <div x-show="open === 4" x-transition class="px-6 pb-6">
+            <p class="text-brand-stone leading-relaxed">For most bathroom remodels, yes. For kitchen remodels, we recommend planning for 2–6 weeks without a functional kitchen, we'll set up a temporary prep area when possible. We contain our work areas, protect your floors, and clean up daily. You'll be surprised how livable it stays.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-gold/25 transition-colors">
+          <button @click="open = open === 5 ? null : 5" class="w-full flex items-center justify-between p-6 text-left">
+            <span class="font-semibold text-brand-navy">Do you handle permits?</span>
+            <i data-lucide="chevron-down" :class="open === 5 ? 'rotate-180' : ''" class="w-5 h-5 text-brand-stone flex-shrink-0 transition-transform"></i>
+          </button>
+          <div x-show="open === 5" x-transition class="px-6 pb-6">
+            <p class="text-brand-stone leading-relaxed">Absolutely. We pull all required permits and handle all inspections. You never have to think about it. We're a licensed general contractor in Colorado and our permit work is included in your project scope.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── CTA BANNER ───────────────────────────────────────────────────── -->
+  <section class="py-24 bg-brand-dark">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-16 h-px bg-brand-gold mx-auto mb-8"></div>
+      <h2 class="font-serif text-4xl font-bold text-white mb-4 tracking-tight">Ready to See What's Possible?</h2>
+      <p class="text-white/50 text-lg mb-8">Book your free consultation and get 3D renderings + a fixed-price proposal, no obligation.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-8 py-4 rounded-full transition-all hover:shadow-xl hover:shadow-brand-gold/25">Get Your Free Estimate</a>
+        <a href="tel:7205550148" class="border border-white/25 hover:border-white/60 text-white px-8 py-4 rounded-full transition-all hover:bg-white/8 flex items-center gap-2">
+          <i data-lucide="phone" class="w-4 h-4"></i>(720) 555-0148
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="bg-brand-dark border-t border-white/8 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+              <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+            </div>
+            <div>
+              <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+              <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+            </div>
+          </a>
+          <p class="text-white/35 text-sm leading-relaxed">Premium kitchen and bathroom remodeling in Denver and the Front Range since 2009.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html"    class="text-white/35 hover:text-white/70 text-sm transition-colors">Home</a></li>
+            <li><a href="services.html" class="text-white/35 hover:text-white/70 text-sm transition-colors">Services</a></li>
+            <li><a href="gallery.html"  class="text-white/35 hover:text-white/70 text-sm transition-colors">Our Work</a></li>
+            <li><a href="about.html"    class="text-white/35 hover:text-white/70 text-sm transition-colors">About Us</a></li>
+            <li><a href="contact.html"  class="text-white/35 hover:text-white/70 text-sm transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#kitchen"      class="text-white/35 hover:text-white/70 text-sm transition-colors">Kitchen Remodeling</a></li>
+            <li><a href="#bathroom"     class="text-white/35 hover:text-white/70 text-sm transition-colors">Bathroom Remodeling</a></li>
+            <li><a href="#cabinetry"    class="text-white/35 hover:text-white/70 text-sm transition-colors">Custom Cabinetry</a></li>
+            <li><a href="#consultation" class="text-white/35 hover:text-white/70 text-sm transition-colors">Design Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Contact</h4>
+          <ul class="space-y-4">
+            <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="tel:7205550148" class="text-white/35 hover:text-white/70 text-sm transition-colors">(720) 555-0148</a></li>
+            <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="mailto:hello@crestlinerenovations.com" class="text-white/35 hover:text-white/70 text-sm transition-colors">hello@crestlinerenovations.com</a></li>
+            <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><span class="text-white/35 text-sm">Denver, CO &amp; Front Range</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-sm">© 2025 Crestline Renovations. Licensed &amp; Insured · CO Contractor License #CR-109482</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

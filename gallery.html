@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Gallery | Crestline Renovations | Denver, CO</title>
+  <meta name="description" content="Browse our portfolio of premium kitchen and bathroom renovations across Denver and the Colorado Front Range." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark:   '#111827',
+              navy:   '#1C2B3A',
+              cream:  '#FAF8F5',
+              lgray:  '#F3F1EE',
+              stone:  '#8C8074',
+              gold:   '#C9A84C',
+              goldlt: '#E0C06A',
+              golddk: '#A08030',
+            }
+          },
+          fontFamily: {
+            sans:  ['Jost', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+
+<body class="font-sans bg-brand-cream text-brand-navy antialiased">
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+  <nav x-data="{ open: false }" class="fixed inset-x-0 top-0 z-50 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+            <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+          </div>
+          <div>
+            <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+            <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">Home</a>
+          <a href="services.html" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Services</a>
+          <a href="gallery.html"  class="text-white text-sm font-medium border-b border-brand-gold pb-0.5">Our Work</a>
+          <a href="about.html"    class="text-white/70 hover:text-white text-sm font-medium transition-colors">About</a>
+          <a href="contact.html"  class="text-white/70 hover:text-white text-sm font-medium transition-colors">Contact</a>
+        </div>
+        <div class="hidden lg:flex items-center gap-5">
+          <a href="tel:7205550148" class="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors">
+            <i data-lucide="phone" class="w-4 h-4"></i>(720) 555-0148
+          </a>
+          <a href="contact.html" class="bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-semibold text-sm px-5 py-2.5 rounded-full transition-all">Free Estimate</a>
+        </div>
+        <button @click="open = !open" class="lg:hidden text-white p-2">
+          <i x-show="!open" data-lucide="menu" class="w-6 h-6"></i>
+          <i x-show="open"  data-lucide="x"    class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <div x-show="open" x-transition class="lg:hidden bg-brand-dark border-t border-white/10">
+      <div class="px-4 py-5 space-y-1">
+        <a href="index.html"    class="block text-white/70 hover:text-white py-2 text-sm">Home</a>
+        <a href="services.html" class="block text-white/70 hover:text-white py-2 text-sm">Services</a>
+        <a href="gallery.html"  class="block text-white py-2 text-sm">Our Work</a>
+        <a href="about.html"    class="block text-white/70 hover:text-white py-2 text-sm">About</a>
+        <a href="contact.html"  class="block text-white/70 hover:text-white py-2 text-sm">Contact</a>
+        <div class="pt-4 border-t border-white/10 flex gap-3">
+          <a href="tel:7205550148" class="flex-1 text-center border border-white/30 text-white text-sm py-2.5 rounded-full">Call Now</a>
+          <a href="contact.html"   class="flex-1 text-center bg-brand-gold text-brand-navy font-semibold text-sm py-2.5 rounded-full">Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ─── PAGE HERO ────────────────────────────────────────────────────── -->
+  <section class="relative pt-20">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&w=1920&q=80&fit=crop"
+           alt="Kitchen gallery" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/90 to-brand-dark/75"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="flex items-center gap-2 text-white/40 text-sm mb-6">
+        <a href="index.html" class="hover:text-white/70 transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        <span class="text-white/70">Our Work</span>
+      </div>
+      <p class="text-brand-gold text-xs font-semibold tracking-widest uppercase mb-3">Portfolio</p>
+      <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-5 tracking-tight">250+ Projects.<br />One Standard: Exceptional.</h1>
+      <p class="text-white/60 text-xl max-w-2xl">A selection of recent kitchen and bathroom renovations from Denver and the surrounding Front Range.</p>
+    </div>
+  </section>
+
+
+  <!-- ─── GALLERY ──────────────────────────────────────────────────────── -->
+  <section class="py-20 bg-brand-cream" x-data="galleryFilter()">
+
+    <!-- Filters -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="flex flex-wrap gap-3 items-center">
+        <span class="text-brand-stone text-sm font-medium mr-2">Filter:</span>
+        <button @click="setFilter('all')"
+                :class="filter === 'all' ? 'bg-brand-navy text-white' : 'bg-white text-brand-stone hover:text-brand-navy border border-gray-200'"
+                class="px-5 py-2 rounded-full text-sm font-medium transition-all">
+          All Projects (11)
+        </button>
+        <button @click="setFilter('kitchen')"
+                :class="filter === 'kitchen' ? 'bg-brand-navy text-white' : 'bg-white text-brand-stone hover:text-brand-navy border border-gray-200'"
+                class="px-5 py-2 rounded-full text-sm font-medium transition-all">
+          Kitchens (7)
+        </button>
+        <button @click="setFilter('bathroom')"
+                :class="filter === 'bathroom' ? 'bg-brand-navy text-white' : 'bg-white text-brand-stone hover:text-brand-navy border border-gray-200'"
+                class="px-5 py-2 rounded-full text-sm font-medium transition-all">
+          Bathrooms (4)
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+
+        <!-- Project 1, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1764526624453-db32c24eca55?auto=format&w=800&q=80&fit=crop"
+                 alt="Modern Farmhouse Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Modern Farmhouse Kitchen</h3>
+          <p class="text-brand-stone text-sm">Highlands Ranch, CO</p>
+        </div>
+
+        <!-- Project 2, Bathroom -->
+        <div data-category="bathroom" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1753605788101-04d1e653e74a?auto=format&w=800&q=80&fit=crop"
+                 alt="Master Bath Spa Retreat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-navy text-white text-xs font-bold px-3 py-1 rounded-full">Bathroom</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Master Bath Spa Retreat</h3>
+          <p class="text-brand-stone text-sm">Parker, CO</p>
+        </div>
+
+        <!-- Project 3, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1649083048597-d7b4f1e8a386?auto=format&w=800&q=80&fit=crop"
+                 alt="Chef's Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Chef's Kitchen Transformation</h3>
+          <p class="text-brand-stone text-sm">Cherry Hills, CO</p>
+        </div>
+
+        <!-- Project 4, Bathroom -->
+        <div data-category="bathroom" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1754522711595-84428937b07a?auto=format&w=800&q=80&fit=crop"
+                 alt="Contemporary Guest Bath" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-navy text-white text-xs font-bold px-3 py-1 rounded-full">Bathroom</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Contemporary Guest Bath</h3>
+          <p class="text-brand-stone text-sm">Lone Tree, CO</p>
+        </div>
+
+        <!-- Project 5, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1609241506098-80fc37c6325f?auto=format&w=800&q=80&fit=crop"
+                 alt="Dark Modern Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Dark Contemporary Kitchen</h3>
+          <p class="text-brand-stone text-sm">Greenwood Village, CO</p>
+        </div>
+
+        <!-- Project 6, Bathroom -->
+        <div data-category="bathroom" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1638799869566-b17fa794c4de?auto=format&w=800&q=80&fit=crop"
+                 alt="All-White Master Bath" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-navy text-white text-xs font-bold px-3 py-1 rounded-full">Bathroom</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">All-White Luxury Master Bath</h3>
+          <p class="text-brand-stone text-sm">Castle Rock, CO</p>
+        </div>
+
+        <!-- Project 7, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1722247520734-d17372bde1bc?auto=format&w=800&q=80&fit=crop"
+                 alt="Open Plan Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Open-Plan Kitchen Expansion</h3>
+          <p class="text-brand-stone text-sm">Denver, CO</p>
+        </div>
+
+        <!-- Project 8, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1512916194211-3f2b7f5f7de3?auto=format&w=800&q=80&fit=crop"
+                 alt="Custom Walnut Cabinetry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Custom Walnut Cabinetry</h3>
+          <p class="text-brand-stone text-sm">Littleton, CO</p>
+        </div>
+
+        <!-- Project 9, Kitchen -->
+        <div data-category="kitchen" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1745151469070-24c9e2fb2058?auto=format&w=800&q=80&fit=crop"
+                 alt="White Shaker Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">White Shaker Kitchen Refresh</h3>
+          <p class="text-brand-stone text-sm">Aurora, CO</p>
+        </div>
+
+        <!-- Project 10, Bathroom -->
+        <div data-category="bathroom" class="group cursor-pointer">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1722650271096-bf3af586c406?auto=format&w=800&q=80&fit=crop"
+                 alt="Spa Shower Conversion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-navy text-white text-xs font-bold px-3 py-1 rounded-full">Bathroom</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Walk-In Spa Shower Conversion</h3>
+          <p class="text-brand-stone text-sm">Centennial, CO</p>
+        </div>
+
+        <!-- Project 11, Kitchen (tall feature) -->
+        <div data-category="kitchen" class="group cursor-pointer sm:col-span-2 lg:col-span-1">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4 relative">
+            <img src="https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?auto=format&w=800&q=80&fit=crop"
+                 alt="Transitional Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-navy/0 group-hover:bg-brand-navy/30 transition-colors flex items-center justify-center">
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-brand-navy text-xs font-bold px-3 py-1 rounded-full">Kitchen</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-brand-navy text-lg leading-snug mb-0.5">Transitional Full Kitchen Remodel</h3>
+          <p class="text-brand-stone text-sm">Lakewood, CO</p>
+        </div>
+
+        <!-- Project 12, Featured Wide: CTA Card -->
+        <div data-category="cta" class="sm:col-span-2 lg:col-span-1">
+          <div class="rounded-2xl bg-brand-navy h-full min-h-[280px] flex items-center justify-center p-10">
+            <div class="text-center">
+              <div class="w-16 h-16 bg-brand-gold/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="camera" class="w-8 h-8 text-brand-gold"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-white mb-3">Your Project<br />Could Be Here</h3>
+              <p class="text-white/50 text-sm mb-6">Join 250+ Denver homeowners who've upgraded their space with Crestline.</p>
+              <a href="contact.html" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-6 py-3 rounded-full transition-all text-sm hover:shadow-lg hover:shadow-brand-gold/25">
+                Get a Free Estimate <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ─── TESTIMONIAL ──────────────────────────────────────────────────── -->
+  <section class="py-20 bg-brand-lgray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all duration-300">
+          <div class="font-serif text-5xl text-brand-gold/35 leading-none mb-3">&ldquo;</div>
+          <p class="text-brand-stone leading-relaxed italic mb-5 text-sm">"Looking at our before photos vs. the finished product is honestly shocking. Our kitchen went from a reason to sell the house to the reason we're staying."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-brand-gold/15 rounded-full flex items-center justify-center text-brand-gold font-bold text-sm">JL</div>
+            <div>
+              <div class="font-semibold text-brand-navy text-sm">James &amp; Lauren P.</div>
+              <div class="text-brand-stone text-xs">Highlands Ranch, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all duration-300">
+          <div class="font-serif text-5xl text-brand-gold/35 leading-none mb-3">&ldquo;</div>
+          <p class="text-brand-stone leading-relaxed italic mb-5 text-sm">"I was nervous about such a big project. Crestline made it feel manageable from day one. The 3D rendering we got actually matched the real thing, that never happens."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-brand-gold/15 rounded-full flex items-center justify-center text-brand-gold font-bold text-sm">CA</div>
+            <div>
+              <div class="font-semibold text-brand-navy text-sm">Christine A.</div>
+              <div class="text-brand-stone text-xs">Parker, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-brand-gold/35 hover:shadow-lg transition-all duration-300">
+          <div class="font-serif text-5xl text-brand-gold/35 leading-none mb-3">&ldquo;</div>
+          <p class="text-brand-stone leading-relaxed italic mb-5 text-sm">"Our bathroom now looks better than the $400/night hotel we stayed at on our anniversary. No joke. It's the best money we've spent on this house."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-brand-gold/15 rounded-full flex items-center justify-center text-brand-gold font-bold text-sm">DW</div>
+            <div>
+              <div class="font-semibold text-brand-navy text-sm">David W.</div>
+              <div class="text-brand-stone text-xs">Cherry Hills, CO</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── CTA ──────────────────────────────────────────────────────────── -->
+  <section class="py-24 bg-brand-dark">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-16 h-px bg-brand-gold mx-auto mb-8"></div>
+      <h2 class="font-serif text-4xl font-bold text-white mb-4 tracking-tight">Ready to Start Your Project?</h2>
+      <p class="text-white/50 text-lg mb-8">Book a free consultation and get 3D renderings + a fixed-price proposal, no obligation, no pressure.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="bg-brand-gold hover:bg-brand-goldlt text-brand-navy font-bold px-8 py-4 rounded-full transition-all hover:shadow-xl hover:shadow-brand-gold/25">Get Your Free Estimate</a>
+        <a href="tel:7205550148" class="border border-white/25 hover:border-white/60 text-white px-8 py-4 rounded-full transition-all hover:bg-white/8 flex items-center gap-2">
+          <i data-lucide="phone" class="w-4 h-4"></i>(720) 555-0148
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="bg-brand-dark border-t border-white/8 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 bg-brand-gold rounded flex items-center justify-center">
+              <span class="text-brand-navy font-serif font-bold text-lg leading-none">C</span>
+            </div>
+            <div>
+              <div class="text-white font-serif font-semibold text-lg leading-tight">Crestline</div>
+              <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Renovations</div>
+            </div>
+          </a>
+          <p class="text-white/35 text-sm leading-relaxed">Premium kitchen and bathroom remodeling in Denver and the Front Range since 2009.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html"    class="text-white/35 hover:text-white/75 text-sm transition-colors">Home</a></li>
+            <li><a href="services.html" class="text-white/35 hover:text-white/75 text-sm transition-colors">Services</a></li>
+            <li><a href="gallery.html"  class="text-white/35 hover:text-white/75 text-sm transition-colors">Our Work</a></li>
+            <li><a href="about.html"    class="text-white/35 hover:text-white/75 text-sm transition-colors">About Us</a></li>
+            <li><a href="contact.html"  class="text-white/35 hover:text-white/75 text-sm transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="services.html#kitchen"      class="text-white/35 hover:text-white/75 text-sm transition-colors">Kitchen Remodeling</a></li>
+            <li><a href="services.html#bathroom"     class="text-white/35 hover:text-white/75 text-sm transition-colors">Bathroom Remodeling</a></li>
+            <li><a href="services.html#cabinetry"    class="text-white/35 hover:text-white/75 text-sm transition-colors">Custom Cabinetry</a></li>
+            <li><a href="services.html#consultation" class="text-white/35 hover:text-white/75 text-sm transition-colors">Design Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm tracking-wide mb-5">Contact</h4>
+          <ul class="space-y-4">
+            <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="tel:7205550148" class="text-white/35 hover:text-white/75 text-sm transition-colors">(720) 555-0148</a></li>
+            <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><a href="mailto:hello@crestlinerenovations.com" class="text-white/35 hover:text-white/75 text-sm transition-colors">hello@crestlinerenovations.com</a></li>
+            <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i><span class="text-white/35 text-sm">Denver, CO &amp; Front Range</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-sm">© 2025 Crestline Renovations. Licensed &amp; Insured · CO Contractor License #CR-109482</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/25 hover:text-white/50 text-xs transition-colors">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('galleryFilter', () => ({
+        filter: 'all',
+
+        init() {
+          window.addEventListener('resize', () => {
+            const section = this.$el;
+            gsap.killTweensOf(section);
+            section.style.height = '';
+            section.style.overflow = '';
+          }, { passive: true });
+        },
+
+        setFilter(category) {
+          this.filter = category;
+          const section = this.$el;
+          const items = [...document.querySelectorAll('#gallery-grid [data-category]')];
+
+          gsap.killTweensOf([section, ...items]);
+
+          const shouldShow = items.filter(el => category === 'all' || el.dataset.category === category);
+          const shouldHide = items.filter(el => category !== 'all' && el.dataset.category !== category);
+          const toFadeOut  = shouldHide.filter(el => el.style.display !== 'none');
+          const toFadeIn   = shouldShow.filter(el => el.style.display === 'none');
+
+          // Lock section so nothing below can jump
+          const startHeight = section.offsetHeight;
+          section.style.height = startHeight + 'px';
+          section.style.overflow = 'hidden';
+
+          const doTransition = () => {
+            // Swap display states
+            toFadeOut.forEach(el => { el.style.display = 'none'; gsap.set(el, { clearProps: 'opacity,transform' }); });
+            toFadeIn.forEach(el => { el.style.display = ''; gsap.set(el, { opacity: 0, scale: 0.92 }); });
+
+            // Measure target height invisibly
+            section.style.visibility = 'hidden';
+            section.style.height = 'auto';
+            const endHeight = section.offsetHeight;
+            section.style.height = startHeight + 'px';
+            section.style.visibility = '';
+
+            // Animate height, then remove clip
+            gsap.to(section, {
+              height: endHeight,
+              duration: 0.4,
+              ease: 'power1.inOut',
+              onComplete: () => { section.style.overflow = ''; }
+            });
+
+            // Fade in newly visible items alongside the height animation
+            if (toFadeIn.length > 0) {
+              gsap.to(toFadeIn, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out', stagger: 0.04, delay: 0.05 });
+            }
+          };
+
+          // Fade out disappearing items first, then swap
+          if (toFadeOut.length > 0) {
+            gsap.to(toFadeOut, {
+              opacity: 0, scale: 0.92, duration: 0.22, ease: 'power2.in', stagger: 0.02,
+              onComplete: doTransition
+            });
+          } else {
+            doTransition();
+          }
+        }
+      }));
+    });
+  </script>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
